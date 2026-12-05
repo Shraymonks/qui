@@ -24,7 +24,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery"
 import { useNow } from "@/hooks/useNow"
 import { formatNarrowAge, formatRelativeTime } from "@/lib/dateTimeUtils"
 import { FACETS, facetOptions, filterResults, newlyAdded, resultKey, sortResults, tickResult, type AddedResults, type CategoryName, type FacetKey, type FacetSelection, type ResultSort, type SortKey } from "@/lib/search-results"
-import { cn, copyTextToClipboard, formatBytes } from "@/lib/utils"
+import { cn, copyTextToClipboard, formatBytes, formatCount } from "@/lib/utils"
 import type { InstanceResponse, TorznabSearchCacheMetadata, TorznabSearchResult } from "@/types"
 import { useQueryClient } from "@tanstack/react-query"
 import type { TFunction } from "i18next"
@@ -83,7 +83,7 @@ const FACET_LABEL_KEYS: Record<FacetKey, string> = {
 
 function discountLabel(t: TFunction, factor: number): string | undefined {
   if (factor <= 0) return t("results.free")
-  if (factor < 1) return t("row.discount", { percent: Math.round(factor * 100) })
+  if (factor < 1) return t("row.discount", { percent: formatCount(Math.round(factor * 100)) })
   return undefined
 }
 
@@ -155,7 +155,7 @@ export function SearchResults({ results, cache, partial, jobId, onRetryMissing, 
                   onClick={clearFilters}
                   className="group relative inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/40 bg-primary/10 py-0.5 pr-1.5 pl-2.5 text-sm tabular-nums transition-colors hover:bg-primary/20 pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
                 >
-                  {t("results.filteredCount", { shown: shown.length, count: results.length })}
+                  {t("results.filteredCount", { shown: formatCount(shown.length), count: results.length, total: formatCount(results.length) })}
                   <X className="size-3.5 text-muted-foreground group-hover:text-foreground" aria-hidden="true" />
                   <span className="sr-only">{t("results.clearFilters")}</span>
                 </button>
@@ -163,7 +163,7 @@ export function SearchResults({ results, cache, partial, jobId, onRetryMissing, 
               <TooltipContent>{t("results.clearFilters")}</TooltipContent>
             </Tooltip>
           ) : (
-            <p className="text-sm tabular-nums">{t("results.count", { count: results.length })}</p>
+            <p className="text-sm tabular-nums">{t("results.count", { count: results.length, total: formatCount(results.length) })}</p>
           )}
           {cache && <CacheStatus cache={cache} />}
           {partial && <PartialStatus jobId={jobId} retrying={searching} onRetry={ids => onRetryMissing?.(ids)} />}
@@ -272,7 +272,7 @@ export function SearchResults({ results, cache, partial, jobId, onRetryMissing, 
           <Button type="button" variant="outline" onClick={() => setLimit(current => current + PAGE_SIZE)}>
             {t("results.showMore")}
           </Button>
-          <p className="text-xs text-muted-foreground">{t("results.shownOf", { shown: limit, total: shown.length })}</p>
+          <p className="text-xs text-muted-foreground">{t("results.shownOf", { shown: formatCount(limit), total: formatCount(shown.length) })}</p>
         </div>
       )}
     </div>
@@ -404,8 +404,8 @@ const ResultRow = memo(function ResultRow({ rowKey, result, selectable, picked, 
           <span className="@xl:hidden" aria-hidden="true">·</span>
           <span className="tabular-nums @xl:hidden">{formatBytes(result.size)}</span>
           <span className="inline-flex items-center gap-1.5 tabular-nums @3xl:hidden">
-            <span className="inline-flex items-center gap-0.5 @xl:hidden"><ArrowUp className="size-3" />{result.seeders}</span>
-            <span className="inline-flex items-center gap-0.5"><ArrowDown className="size-3" />{result.leechers}</span>
+            <span className="inline-flex items-center gap-0.5 @xl:hidden"><ArrowUp className="size-3" />{formatCount(result.seeders)}</span>
+            <span className="inline-flex items-center gap-0.5"><ArrowDown className="size-3" />{formatCount(result.leechers)}</span>
           </span>
           <span className="@3xl:hidden" aria-hidden="true">·</span>
           <Age age={age} date={publishedTitle} hovered={hovered} className="tabular-nums @3xl:hidden" />
@@ -414,8 +414,8 @@ const ResultRow = memo(function ResultRow({ rowKey, result, selectable, picked, 
       </TableCell>
       <TableCell className="hidden max-w-48 py-2.5 align-top text-muted-foreground @4xl:table-cell"><TruncatedText className="block">{result.indexer}</TruncatedText></TableCell>
       <TableCell className="hidden py-2.5 text-right align-top tabular-nums @xl:table-cell">{formatBytes(result.size)}</TableCell>
-      <TableCell className={cn("hidden py-2.5 text-right align-top tabular-nums @xl:table-cell", result.seeders === 0 ? "text-muted-foreground" : "font-medium")}>{result.seeders}</TableCell>
-      <TableCell className="hidden py-2.5 text-right align-top tabular-nums text-muted-foreground @3xl:table-cell">{result.leechers}</TableCell>
+      <TableCell className={cn("hidden py-2.5 text-right align-top tabular-nums @xl:table-cell", result.seeders === 0 ? "text-muted-foreground" : "font-medium")}>{formatCount(result.seeders)}</TableCell>
+      <TableCell className="hidden py-2.5 text-right align-top tabular-nums text-muted-foreground @3xl:table-cell">{formatCount(result.leechers)}</TableCell>
       <TableCell className="hidden py-2.5 text-right align-top tabular-nums text-muted-foreground @3xl:table-cell">
         <Age age={age} date={publishedTitle} hovered={hovered} />
       </TableCell>

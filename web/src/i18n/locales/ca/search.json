@@ -109,10 +109,10 @@
     "paging": "Paginació"
   },
   "results": {
-    "count_one": "{{count}} resultat",
-    "count_other": "{{count}} resultats",
-    "filteredCount_one": "{{shown}} de {{count}} resultat",
-    "filteredCount_other": "{{shown}} de {{count}} resultats",
+    "count_one": "{{total}} resultat",
+    "count_other": "{{total}} resultats",
+    "filteredCount_one": "{{shown}} de {{total}} resultat",
+    "filteredCount_other": "{{shown}} de {{total}} resultats",
     "searching_one": "S'està cercant a {{count}} indexador...",
     "searching_other": "S'està cercant a {{count}} indexadors...",
     "filterPlaceholder": "Filtra els resultats...",
@@ -187,7 +187,8 @@
     "addCountTo_one": "Afegeix-ne {{count}} a {{name}}",
     "addCountTo_other": "Afegeix-ne {{count}} a {{name}}"
   },
-  "historyMeta": "{{type}} · {{count}} resultats · {{timestamp}}",
+  "historyMeta_one": "{{type}} · {{total}} resultat · {{timestamp}}",
+  "historyMeta_other": "{{type}} · {{total}} resultats · {{timestamp}}",
   "table": {
     "title": "Títol",
     "indexer": "Indexador",

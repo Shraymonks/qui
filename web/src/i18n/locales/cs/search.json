@@ -111,12 +111,12 @@
     "paging": "Stránkování"
   },
   "results": {
-    "count_one": "{{count}} výsledek",
-    "count_few": "{{count}} výsledky",
-    "count_other": "{{count}} výsledků",
-    "filteredCount_one": "{{shown}} z {{count}} výsledku",
-    "filteredCount_few": "{{shown}} z {{count}} výsledků",
-    "filteredCount_other": "{{shown}} z {{count}} výsledků",
+    "count_one": "{{total}} výsledek",
+    "count_few": "{{total}} výsledky",
+    "count_other": "{{total}} výsledků",
+    "filteredCount_one": "{{shown}} z {{total}} výsledku",
+    "filteredCount_few": "{{shown}} z {{total}} výsledků",
+    "filteredCount_other": "{{shown}} z {{total}} výsledků",
     "searching_one": "Prohledávání {{count}} indexeru...",
     "searching_few": "Prohledávání {{count}} indexerů...",
     "searching_other": "Prohledávání {{count}} indexerů...",
@@ -203,7 +203,9 @@
     "addCountTo_many": "Přidat {{count}} do {{name}}",
     "addCountTo_other": "Přidat {{count}} do {{name}}"
   },
-  "historyMeta": "{{type}} · {{count}} výsledků · {{timestamp}}",
+  "historyMeta_one": "{{type}} · {{total}} výsledek · {{timestamp}}",
+  "historyMeta_few": "{{type}} · {{total}} výsledky · {{timestamp}}",
+  "historyMeta_other": "{{type}} · {{total}} výsledků · {{timestamp}}",
   "table": {
     "title": "Název",
     "indexer": "Indexerů",

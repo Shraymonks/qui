@@ -5,6 +5,8 @@
 
 // i18n-namespace: crossseed
 
+import { formatCount } from "@/lib/utils"
+
 export type RunState =
   | { kind: "ready" }
   | { kind: "blocked"; reason: string }
@@ -36,7 +38,7 @@ export interface RssRunInput {
 function rssRunNote(progress: RssRunProgress | undefined, t: Translate): string | undefined {
   if (!progress) return undefined
   if (progress.feedItems === 0) return t("run.rssSince", { time: progress.since })
-  return t("run.rssProgress", { time: progress.since, items: progress.feedItems, added: progress.added })
+  return t("run.rssProgress", { time: progress.since, count: progress.feedItems, items: formatCount(progress.feedItems), added: formatCount(progress.added) })
 }
 
 export function rssRunState(input: RssRunInput, t: Translate): RunState {
@@ -75,7 +77,7 @@ export interface LibraryRunInput {
 function libraryRunNote(input: LibraryRunInput, t: Translate): string | undefined {
   const scheduled = input.scheduledRun ? t("scan.schedule.scheduledRunActive") : undefined
   if (!input.progress) return scheduled
-  const counts = t("scan.torrentsProgress", { processed: input.progress.processed, total: input.progress.total || "?" })
+  const counts = t("scan.torrentsProgress", { count: input.progress.total || 0, processed: formatCount(input.progress.processed), total: input.progress.total ? formatCount(input.progress.total) : "?" })
   const progress = input.progress.eta ? t("run.progressWithEta", { progress: counts, eta: input.progress.eta }) : counts
   return scheduled ? t("run.noteWithProgress", { note: scheduled, progress }) : progress
 }

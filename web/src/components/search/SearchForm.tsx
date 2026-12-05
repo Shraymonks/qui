@@ -15,7 +15,7 @@ import { useNow } from "@/hooks/useNow"
 import { formatRelativeTime } from "@/lib/dateTimeUtils"
 import { getSearchTypeLabel, getSearchTypeOptions, inferSearchTypeFromCategories, type SearchType } from "@/lib/search-derived-params"
 import { activeAdvancedFields, advancedFieldsFor, NUMERIC_FIELDS, PAGING_FIELDS, type AdvancedField, type AdvancedParams } from "@/lib/search-results"
-import { cn } from "@/lib/utils"
+import { cn, formatCount } from "@/lib/utils"
 import type { TorznabIndexer, TorznabRecentSearch } from "@/types"
 import { History, Loader2, Search as SearchIcon, Server, SlidersHorizontal, X } from "lucide-react"
 import { Children, type ReactNode, useId, useRef, useState } from "react"
@@ -135,7 +135,7 @@ export function SearchForm(props: SearchFormProps) {
                 {t("form.indexers")}
                 {indexersPending ? <Skeleton className="h-4 w-5" /> : (
                   <span className="rounded bg-muted px-1.5 text-xs tabular-nums text-muted-foreground">
-                    {allIndexers ? indexers.length : t("form.indexerCount", { selected: selectedIndexerIds.size, total: indexers.length })}
+                    {allIndexers ? indexers.length : t("form.indexerCount", { selected: formatCount(selectedIndexerIds.size), total: formatCount(indexers.length) })}
                   </span>
                 )}
               </Button>
@@ -327,6 +327,7 @@ export function RecentMeta({ search }: { search: TorznabRecentSearch }) {
   return t("historyMeta", {
     type: getSearchTypeLabel(inferSearchTypeFromCategories(search.categories) ?? "movies", t),
     count: search.totalResults,
+    total: formatCount(search.totalResults),
     timestamp: formatRelativeTime(search.lastUsedAt ?? search.cachedAt),
   })
 }

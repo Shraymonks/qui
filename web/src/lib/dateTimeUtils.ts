@@ -293,6 +293,28 @@ export function formatNarrowAge(ageMs: number): string {
   return formatter.format(value)
 }
 
+const durationMsFormatters = new Map<string, Intl.NumberFormat>()
+
+export function formatDurationMs(ms: number, fractionDigits = 2): string {
+  const locales = getDisplayLocales()
+  const isMs = ms < 1000
+  const unit = isMs ? "millisecond" : "second"
+  const digits = isMs ? 0 : fractionDigits
+  const key = `${locales.join(",")}|${unit}|${digits}`
+  let formatter = durationMsFormatters.get(key)
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locales, {
+      style: "unit",
+      unit,
+      unitDisplay: "narrow",
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
+    durationMsFormatters.set(key, formatter)
+  }
+  return formatter.format(isMs ? ms : ms / 1000)
+}
+
 export function formatClockTime(date: Date, preferences?: DateTimePreferences, now = new Date()): string {
   const prefs = preferences || getStoredPreferences()
   const hour12 = prefs.timeFormat === "12h"

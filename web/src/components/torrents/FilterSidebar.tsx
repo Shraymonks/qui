@@ -47,7 +47,7 @@ import { hasSidebarFilters } from "@/lib/filter-views"
 import { useIncognito } from "@/lib/incognito"
 import { TRACKER_HEALTH_DISPLAY } from "@/lib/torrent-table/row-display"
 import { themeArea } from "@/lib/theme-areas"
-import { cn, formatBytes, takeTurns } from "@/lib/utils"
+import { cn, formatBytes, formatCount, takeTurns } from "@/lib/utils"
 import type { Category, TorrentFilters } from "@/types"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import {
@@ -242,7 +242,7 @@ const FilterSidebarComponent = ({
       return "..."
     }
 
-    return (torrentCounts[key] || 0).toString()
+    return formatCount(torrentCounts[key] || 0)
   }, [isLoading, torrentCounts])
 
   const getCategorySize = useCallback((categoryName: string): string | null => {

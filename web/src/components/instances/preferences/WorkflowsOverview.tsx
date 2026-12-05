@@ -44,7 +44,7 @@ import { previewRowCount } from "@/lib/delete-wait"
 import { downloadBlob, toCsv, type CsvColumn } from "@/lib/csv-export"
 import { pickTrackerIconDomain } from "@/lib/tracker-icons"
 import { formatSpeedWithUnit } from "@/lib/speedUnits"
-import { cn, copyTextToClipboard, formatBytes } from "@/lib/utils"
+import { cn, copyTextToClipboard, formatBytes, formatCount, formatDecimal } from "@/lib/utils"
 import { activityRunQueryOptions, isRunSummary, runResultActivity, runSummaryActions } from "@/lib/workflow-activity"
 import { createScopedRule, GLOBAL_SCOPE, globalEditorInstanceIds, globalRulesQueryOptions, instanceActivityQueryOptions, instanceRulesQueryOptions, instanceScope, invalidateRules, loadRuleNames, previewScopedRule, reorderScopedRules, rulesQueryKey, type WorkflowScope } from "@/lib/workflow-scope"
 import {
@@ -643,7 +643,7 @@ export function WorkflowsOverview() {
 
     setIsExporting(true)
     const total = previewRowCount(enableConfirm.preview)
-    const toastId = toast.loading(t("preferences.workflowsOverview.toast.exportProgress", { done: 0, total }))
+    const toastId = toast.loading(t("preferences.workflowsOverview.toast.exportProgress", { count: total, done: formatCount(0), total: formatCount(total) }))
     try {
       const pageSize = 500
       const allItems: AutomationPreviewTorrent[] = []
@@ -653,14 +653,14 @@ export function WorkflowsOverview() {
         const result = await fetchPreview(enableConfirm, { previewLimit: pageSize, previewOffset: offset, previewView })
         allItems.push(...result.examples)
         offset += pageSize
-        toast.loading(t("preferences.workflowsOverview.toast.exportProgress", { done: allItems.length, total }), { id: toastId })
+        toast.loading(t("preferences.workflowsOverview.toast.exportProgress", { count: total, done: formatCount(allItems.length), total: formatCount(total) }), { id: toastId })
         if (result.examples.length === 0) break
       }
 
       const csv = toCsv(allItems, csvColumns)
       const ruleName = (enableConfirm.rule.name || t("preferences.workflowDialog.automationFallbackName")).replace(/[^a-zA-Z0-9-_]/g, "_")
       downloadBlob(csv, `${ruleName}_preview.csv`)
-      toast.success(t("preferences.workflowsOverview.toast.exportedTorrents", { count: allItems.length }), { id: toastId })
+      toast.success(t("preferences.workflowsOverview.toast.exportedTorrents", { count: allItems.length, total: formatCount(allItems.length) }), { id: toastId })
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("preferences.workflowsOverview.toast.exportFailed"), { id: toastId })
     } finally {
@@ -894,7 +894,7 @@ export function WorkflowsOverview() {
                       <span className="font-medium truncate">{instance.name}</span>
                       {rules.length > 0 && (
                         <Badge variant={enabledRulesCount > 0 ? "success" : "outline"}>
-                          {t("preferences.workflowsOverview.activeCount", { enabled: enabledRulesCount, total: rules.length })}
+                          {t("preferences.workflowsOverview.activeCount", { enabled: formatCount(enabledRulesCount), total: formatCount(rules.length) })}
                         </Badge>
                       )}
                       {activityStats.deletionsToday > 0 && (
@@ -1309,8 +1309,8 @@ export function WorkflowsOverview() {
 
                                           return (
                                             <span>
-                                              {t("preferences.workflowsOverview.ratioLabel", { ratio: ratio.toFixed(2) })}
-                                              {hasRatioLimit ? `/${ratioLimit.toFixed(2)}` : ""}
+                                              {t("preferences.workflowsOverview.ratioLabel", { ratio: formatDecimal(ratio, 2) })}
+                                              {hasRatioLimit ? `/${formatDecimal(ratioLimit, 2)}` : ""}
                                             </span>
                                           )
                                         })()}
@@ -1379,7 +1379,7 @@ export function WorkflowsOverview() {
                                               const name = rule.global ? t("preferences.workflowsOverview.global.nameMarked", { name: rule.name }) : rule.name
                                               return (
                                                 <Badge key={rule.id} variant="outline" size="sm">
-                                                  {event.hash ? name : `${name} (${rule.count})`}
+                                                  {event.hash ? name : `${name} (${formatCount(rule.count)})`}
                                                 </Badge>
                                               )
                                             })}

@@ -18,6 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useFormatDateValue, usePatchCrossSeedSettings } from "@/hooks/useCrossSeedSettings"
 import { api } from "@/lib/api"
 import { parseNonNegativeInt } from "@/lib/cross-seed-utils"
+import { formatCount } from "@/lib/utils"
 import type { CrossSeedAutomationSettings } from "@/types"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
@@ -130,7 +131,7 @@ export function AfterInjectionTab({ settings, unsavedRef }: { settings: CrossSee
                 {searchCacheStats.enabled ? t("rules.cache.cacheEnabled") : t("rules.cache.cacheDisabled")}
               </Badge>
               <span>{t("rules.cache.ttlMinutes", { ttl: searchCacheStats.ttlMinutes })}</span>
-              <span>{t("rules.cache.cachedSearches", { count: searchCacheStats.entries })}</span>
+              <span>{t("rules.cache.cachedSearches", { count: searchCacheStats.entries, total: formatCount(searchCacheStats.entries) })}</span>
               <span>{t("rules.cache.lastUsed", { timestamp: formatDateValue(searchCacheStats.lastUsedAt) })}</span>
               <Button variant="link" size="xs" className="px-0 ml-auto" asChild>
                 <Link to="/settings" search={{ tab: "search-cache" }}>
